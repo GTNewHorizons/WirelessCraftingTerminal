@@ -19,6 +19,7 @@ import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent.KeyInputEvent;
+import cpw.mods.fml.common.gameevent.InputEvent.MouseInputEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -40,8 +41,17 @@ public class KeybindHandler {
 
     @SubscribeEvent
     public void onKeyInput(KeyInputEvent event) {
+        handleInput();
+    }
+
+    @SubscribeEvent
+    public void onMouseInput(MouseInputEvent event) {
+        handleInput();
+    }
+
+    private void handleInput() {
         EntityClientPlayerMP p = Minecraft.getMinecraft().thePlayer;
-        if (p.openContainer == null) {
+        if (p == null || p.openContainer == null) {
             return;
         }
 
